@@ -1,0 +1,20 @@
+Copied generic oracle structure to /workspace/targets/QKV/oracle
+Generated api.py
+Oracle API generation complete for QKV
+Building oracle for QKV
+Oracle build complete for QKV
+The oracle API is located at /workspace/targets/QKV/oracle/
+Copied generic backend structure to /workspace/targets/QKV/backend
+Generated ir2isa_rewrites.txt
+Generated ir2isa_rewrites.rs
+Generated buffer.rs
+Generated egraph.rs
+Generated applier.rs
+Generated globals.cc
+Generated instructions.h
+Generated parser.cc
+Generated act_malloc.cc
+Backend generation complete for QKV
+Building backend for QKV
+Backend build complete for QKV
+Final backend binary located at /workspace/backends/QKV

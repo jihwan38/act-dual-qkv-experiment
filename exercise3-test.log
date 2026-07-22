@@ -1,0 +1,13 @@
+Simulation ready in 56.115ms
+Loaded data/Q.dat, data/K.dat, data/V.dat (raw bfloat16 bits)
+Simulation ran in 15.092ms
+Inputs:
+  Q: (64, 64), bfloat16
+  K: (64, 64), bfloat16
+  V: (64, 64), bfloat16
+Outputs:
+  Output: (64, 64), bfloat16
+Loaded data/attention.dat (raw bfloat16 bits) as golden output
+Max absolute difference between simulation and golden: 0
+Output matches golden exactly!
+Great! The compiled attention kernel is correct.

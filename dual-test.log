@@ -1,0 +1,4 @@
+QKVDual simulation ready in 69.563ms
+QKVDual simulation ran in 15.885ms
+Max absolute difference between QKVDual and FPGA golden: 0
+QKVDual output matches the FPGA golden exactly!

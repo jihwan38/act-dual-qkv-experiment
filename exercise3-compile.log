@@ -1,0 +1,376 @@
+Input file: /workspace/attention.hlo
+Output file: /workspace/asm/compiled_qkv.py
+Log directory: /tmp/log
+PII graphs dumped to: /tmp/log
+
+Current elapsed: 53ns | Will stop at 10s if no progress
+Starting Phase 1: Instruction Selection...
+
+Current elapsed: 2.398µs | Will stop at 10s if no progress
+Starting Phase 1 Module 1: E-Graph Initializer...
+
+HBM Offsets: [(Some(0), 0), (Some(3), 8192), (Some(6), 16384), (Some(18), 24576)]
+Root ID: 18
+Inputs: {0, 3, 6}
+
+Current elapsed: 722.117µs | Will stop at 10s if no progress
+Starting Phase 1 Module 2: Rewrite Applier (iteration 1)
+
+Current elapsed: 815.556µs | Will stop at 10s if no progress
+Starting Phase 1 Module 3: Graph Extractor (limit 10)
+
+Fast Extractor Algorithm over #nodes=66
+Number of PII graphs extracted: 0
+Extraction time: 8.13µs
+
+Slow Extractor Algorithm over #nodes=66
+Limit used: 10
+Number of PII graphs extracted: 0
+Extraction time: 4.644µs
+
+Current elapsed: 845.019µs | Will stop at 10s if no progress
+Completed Phase 2: Memory Allocation, returning to Phase 1: Instruction Selection
+
+Current elapsed: 846.157µs | Will stop at 10s if no progress
+Starting Phase 1 Module 2: Rewrite Applier (iteration 2)
+
+Current elapsed: 1.022045ms | Will stop at 10s if no progress
+Starting Phase 1 Module 3: Graph Extractor (limit 11)
+
+Fast Extractor Algorithm over #nodes=100
+Number of PII graphs extracted: 0
+Extraction time: 9.831µs
+
+Slow Extractor Algorithm over #nodes=100
+Limit used: 11
+Number of PII graphs extracted: 0
+Extraction time: 18.826µs
+
+Current elapsed: 1.069938ms | Will stop at 10s if no progress
+Completed Phase 2: Memory Allocation, returning to Phase 1: Instruction Selection
+
+Current elapsed: 1.07112ms | Will stop at 10s if no progress
+Starting Phase 1 Module 2: Rewrite Applier (iteration 3)
+
+Current elapsed: 1.257474ms | Will stop at 10s if no progress
+Starting Phase 1 Module 3: Graph Extractor (limit 12)
+
+Fast Extractor Algorithm over #nodes=118
+Number of PII graphs extracted: 0
+Extraction time: 6.953µs
+
+Slow Extractor Algorithm over #nodes=118
+Limit used: 12
+Number of PII graphs extracted: 1
+Extraction time: 64.649µs
+
+Current elapsed: 1.345977ms | Will stop at 10s if no progress
+Starting Phase 2 for PII #0
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/0.py
+
+Current elapsed: 1.826957ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/0.py"
+
+New ASM has performance cost 32. First ASM found, setting as best.
+
+Current elapsed: 7.000236ms | Will stop at 13.99232ms if no progress
+Completed Phase 2: Memory Allocation, returning to Phase 1: Instruction Selection
+
+Current elapsed: 7.001897ms | Will stop at 13.99232ms if no progress
+Starting Phase 1 Module 2: Rewrite Applier (iteration 4)
+
+Info: Reached node limit or saturated. Running extraction until time limit is hit.
+
+Current elapsed: 7.188109ms | Will stop at 13.99232ms if no progress
+Starting Phase 1 Module 3: Graph Extractor (limit 10)
+
+Fast Extractor Algorithm over #nodes=118
+Number of PII graphs extracted: 0
+Extraction time: 10.292µs
+
+Slow Extractor Algorithm over #nodes=118
+Limit used: 10
+Number of PII graphs extracted: 0
+Extraction time: 23.353µs
+
+Current elapsed: 7.241242ms | Will stop at 13.99232ms if no progress
+Completed Phase 2: Memory Allocation, returning to Phase 1: Instruction Selection
+
+Current elapsed: 7.24258ms | Will stop at 13.99232ms if no progress
+Starting Phase 1 Module 3: Graph Extractor (limit 11)
+
+Fast Extractor Algorithm over #nodes=118
+Number of PII graphs extracted: 0
+Extraction time: 6.835µs
+
+Slow Extractor Algorithm over #nodes=118
+Limit used: 11
+Number of PII graphs extracted: 0
+Extraction time: 27.468µs
+
+Current elapsed: 7.29627ms | Will stop at 13.99232ms if no progress
+Completed Phase 2: Memory Allocation, returning to Phase 1: Instruction Selection
+
+Current elapsed: 7.29758ms | Will stop at 13.99232ms if no progress
+Starting Phase 1 Module 3: Graph Extractor (limit 12)
+
+Fast Extractor Algorithm over #nodes=118
+Number of PII graphs extracted: 0
+Extraction time: 6.014µs
+
+Slow Extractor Algorithm over #nodes=118
+Limit used: 12
+Number of PII graphs extracted: 1
+Extraction time: 67.384µs
+
+Current elapsed: 7.391012ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #1
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/1.py
+
+Current elapsed: 7.785834ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/1.py"
+
+New ASM has performance cost 32. Not better than the previous best (32).
+
+Current elapsed: 7.825171ms | Will stop at 13.99232ms if no progress
+Completed Phase 2: Memory Allocation, returning to Phase 1: Instruction Selection
+
+Current elapsed: 7.8269ms | Will stop at 13.99232ms if no progress
+Starting Phase 1 Module 3: Graph Extractor (limit 13)
+
+Fast Extractor Algorithm over #nodes=118
+Number of PII graphs extracted: 0
+Extraction time: 12.91µs
+
+Slow Extractor Algorithm over #nodes=118
+Limit used: 13
+Number of PII graphs extracted: 1
+Extraction time: 105.056µs
+
+Current elapsed: 7.973186ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #2
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/2.py
+
+Current elapsed: 8.347741ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/2.py"
+
+New ASM has performance cost 32. Not better than the previous best (32).
+
+Current elapsed: 8.380564ms | Will stop at 13.99232ms if no progress
+Completed Phase 2: Memory Allocation, returning to Phase 1: Instruction Selection
+
+Current elapsed: 8.381792ms | Will stop at 13.99232ms if no progress
+Starting Phase 1 Module 3: Graph Extractor (limit 14)
+
+Fast Extractor Algorithm over #nodes=118
+Number of PII graphs extracted: 0
+Extraction time: 11.366µs
+
+Slow Extractor Algorithm over #nodes=118
+Limit used: 14
+Number of PII graphs extracted: 8
+Extraction time: 249.334µs
+
+Current elapsed: 8.665522ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #3
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/3.py
+
+Current elapsed: 9.081175ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/3.py"
+
+New ASM has performance cost 34. Not better than the previous best (32).
+
+Current elapsed: 9.116009ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #4
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/4.py
+
+Current elapsed: 9.547386ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/4.py"
+
+New ASM has performance cost 34. Not better than the previous best (32).
+
+Current elapsed: 9.581028ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #5
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/5.py
+
+Current elapsed: 10.00854ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/5.py"
+
+New ASM has performance cost 34. Not better than the previous best (32).
+
+Current elapsed: 10.041816ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #6
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/6.py
+
+Current elapsed: 10.454791ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/6.py"
+
+New ASM has performance cost 34. Not better than the previous best (32).
+
+Current elapsed: 10.489127ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #7
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/7.py
+
+Current elapsed: 10.876258ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/7.py"
+
+New ASM has performance cost 32. Not better than the previous best (32).
+
+Current elapsed: 10.90807ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #8
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/8.py
+
+Current elapsed: 11.359579ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/8.py"
+
+New ASM has performance cost 34. Not better than the previous best (32).
+
+Current elapsed: 11.396123ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #9
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/9.py
+
+Current elapsed: 11.861343ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/9.py"
+
+New ASM has performance cost 34. Not better than the previous best (32).
+
+Current elapsed: 11.896263ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #10
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/10.py
+
+Current elapsed: 12.343424ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/10.py"
+
+New ASM has performance cost 34. Not better than the previous best (32).
+
+Current elapsed: 12.378197ms | Will stop at 13.99232ms if no progress
+Completed Phase 2: Memory Allocation, returning to Phase 1: Instruction Selection
+
+Current elapsed: 12.379372ms | Will stop at 13.99232ms if no progress
+Starting Phase 1 Module 3: Graph Extractor (limit 15)
+
+Fast Extractor Algorithm over #nodes=118
+Number of PII graphs extracted: 0
+Extraction time: 10.629µs
+
+Slow Extractor Algorithm over #nodes=118
+Limit used: 15
+Number of PII graphs extracted: 8
+Extraction time: 355.331µs
+
+Current elapsed: 12.764484ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #11
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/11.py
+
+Current elapsed: 13.26095ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/11.py"
+
+New ASM has performance cost 34. Not better than the previous best (32).
+
+Current elapsed: 13.300633ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #12
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/12.py
+
+Current elapsed: 13.772418ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/12.py"
+
+New ASM has performance cost 34. Not better than the previous best (32).
+
+Current elapsed: 13.810536ms | Will stop at 13.99232ms if no progress
+Starting Phase 2 for PII #13
+
+Starting Phase 2 Module 4: Topological Ordering Generator...
+Starting Phase 2 Module 5: Constraint Satisfaction Problem Generator...
+Starting Phase 2 Module X: Google OR-Tools CP-SAT solver...
+Found a solution!
+Starting Phase 2 Module 6: Code Emitter...
+New ASM candidate generated: /tmp/log/13.py
+
+Current elapsed: 14.296518ms | Will stop at 10s if no progress
+Starting Phase X: Performance Cost Evaluation for "/tmp/log/13.py"
+
+New ASM has performance cost 34. Not better than the previous best (32).
+
+No improvement for last 7.338182ms, stopping
+
+Total time: 14.334342ms
+Best ASM "/tmp/log/0.py" with cost 32 found at 6.99616ms
+Best ASM copied to output path: /workspace/asm/compiled_qkv.py
