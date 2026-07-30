@@ -15,10 +15,10 @@ except Exception as e:
 try:
     import sys
     sys.path.insert(0, '/workspace/asm')
-    from attention import qkv
+    from compiled_qkv import qkv
 except Exception as e:
     print(f"Error importing attention kernel: {e}")
-    print("Make sure you implemented the attention kernel in asm/attention.py.")
+    print("Make sure you compiled the correct attention hlo module.")
     exit(1)
 
 
@@ -46,8 +46,8 @@ def load_bf16_matrix(path, shape):
 
 if __name__ == "__main__":
     # Compile the simulation for the attention kernel
-    qkv_kernel = qkv(kernel, api)
-    inputs, compile_time = qkv_kernel('fsim-compile')()
+    qkv = qkv(kernel, api)
+    inputs, compile_time = qkv('fsim-compile')()
     print(f"Simulation ready in {compile_time}ms")
 
     # Load input data
@@ -57,7 +57,7 @@ if __name__ == "__main__":
     print("Loaded data/Q.dat, data/K.dat, data/V.dat (raw bfloat16 bits)")
 
     # Run the simulation
-    outputs, elapsed = qkv_kernel('fsim')(Q, K, V)
+    outputs, elapsed = qkv('fsim')(Q, K, V)
     qkv_output = outputs[0]
     print(f"Simulation ran in {elapsed}ms")
 
@@ -78,7 +78,7 @@ if __name__ == "__main__":
     print(f"Max absolute difference between simulation and golden: {max_diff}")
     if max_diff == 0:
         print("Output matches golden exactly!")
-        print("Great! Your hand-written attention kernel is perfect!")
+        print("Great! The compiled attention kernel is correct.")
     else:
         print("Output does not match golden.")
-        print("Please debug your hand-written attention kernel.")
+        print("Oh no! There might be a bug in the compiled attention kernel.")
