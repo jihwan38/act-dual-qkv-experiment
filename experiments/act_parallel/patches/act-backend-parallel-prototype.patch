@@ -1,0 +1,34 @@
+diff --git a/act_backend/generic/src/lib.rs b/act_backend/generic/src/lib.rs
+index 7f24475..5855aec 100644
+--- a/act_backend/generic/src/lib.rs
++++ b/act_backend/generic/src/lib.rs
+@@ -10,12 +10,13 @@ pub static PROCESSED: LazyLock<Mutex<HashSet<(Symbol, Id, Subst)>>> =
+     LazyLock::new(|| Mutex::new(HashSet::new()));
+ 
+ // External Timeout
+-pub const TIME_LIMIT: Duration = Duration::from_millis(10000);
++// Research configuration for larger independent multi-lane graphs.
++pub const TIME_LIMIT: Duration = Duration::from_millis(60000);
+ // Number of iterations after which the extractor runs
+ pub const N: usize = 1;
+ // Max PiiGraph size for Slow Extractor Algorithm
+ pub const SLOW_LIMIT_START: usize = 10;
+-pub const SLOW_LIMIT_CUTOFF: usize = 15;
++pub const SLOW_LIMIT_CUTOFF: usize = 28;
+ // Ratio of termination time to time since last improvement
+ pub const SATURATION_FACTOR: u32 = 2;
+ 
+diff --git a/act_backend/isel_ir2isa_rewrites_txt_generator.py b/act_backend/isel_ir2isa_rewrites_txt_generator.py
+index 383c47b..1083295 100644
+--- a/act_backend/isel_ir2isa_rewrites_txt_generator.py
++++ b/act_backend/isel_ir2isa_rewrites_txt_generator.py
+@@ -6,7 +6,8 @@ from .template_loader import get_backend_template_loader
+ class RewriteRuleVisitor(IDLV2Visitor):
+     OP_MAP = {
+         'reshape': 'reshape_?', 'convert': 'convert_?', 'slice': 'slice_?',
+-        'transpose': 'transpose_?', 'broadcast': 'broadcast_?', 'concat': 'concat_?',
++        'transpose': 'transpose_?', 'broadcast': 'broadcast_?',
++        'concatenate': 'concat_?', 'concat': 'concat_?',
+         'constant': 'constant_?', 'eye': 'eye_?',
+         'bitcast_convert': 'bitcvt',
+         'reduce_add': 'reduce_?',

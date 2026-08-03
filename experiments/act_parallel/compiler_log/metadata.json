@@ -1,0 +1,47 @@
+{
+  "module_name": "two_gemm_concat",
+  "input": [
+    {
+      "addr": 0,
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "jnp.bfloat16"
+    },
+    {
+      "addr": 8192,
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "jnp.bfloat16"
+    },
+    {
+      "addr": 16384,
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "jnp.bfloat16"
+    },
+    {
+      "addr": 24576,
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "jnp.bfloat16"
+    }
+  ],
+  "output": [
+    {
+      "addr": 32768,
+      "shape": [
+        128,
+        64
+      ],
+      "dtype": "jnp.bfloat16"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+HloModule dual_qkv, entry_computation_layout={(bf16[64,64]{1,0}, bf16[64,64]{1,0}, bf16[64,64]{1,0}, bf16[64,64]{1,0}, bf16[64,64]{1,0}, bf16[64,64]{1,0})->bf16[128,64]{1,0}}
+
+%reduce_add (x: bf16[], y: bf16[]) -> bf16[] {
+  %x = bf16[] parameter(0)
+  %y = bf16[] parameter(1)
+  ROOT %sum = bf16[] add(%x, %y)
+}
+
+ENTRY main {
+  %q0 = bf16[64,64] parameter(0)
+  %k0 = bf16[64,64] parameter(1)
+  %v0 = bf16[64,64] parameter(2)
+  %q1 = bf16[64,64] parameter(3)
+  %k1 = bf16[64,64] parameter(4)
+  %v1 = bf16[64,64] parameter(5)
+
+  %k0_transpose = bf16[64,64] transpose(%k0), dimensions={1,0}
+  %scores0 = bf16[64,64] dot(%q0, %k0_transpose), lhs_contracting_dims={1}, rhs_contracting_dims={0}
+  %scores0_exp = bf16[64,64] exponential(%scores0)
+  %zero0 = bf16[] constant(0)
+  %sum0 = bf16[64] reduce(%scores0_exp, %zero0), dimensions={1}, to_apply=%reduce_add
+  %sum0_broadcast = bf16[64,64] broadcast(%sum0), dimensions={0}
+  %probs0 = bf16[64,64] divide(%scores0_exp, %sum0_broadcast)
+  %output0 = bf16[64,64] dot(%probs0, %v0), lhs_contracting_dims={1}, rhs_contracting_dims={0}
+
+  %k1_transpose = bf16[64,64] transpose(%k1), dimensions={1,0}
+  %scores1 = bf16[64,64] dot(%q1, %k1_transpose), lhs_contracting_dims={1}, rhs_contracting_dims={0}
+  %scores1_exp = bf16[64,64] exponential(%scores1)
+  %zero1 = bf16[] constant(0)
+  %sum1 = bf16[64] reduce(%scores1_exp, %zero1), dimensions={1}, to_apply=%reduce_add
+  %sum1_broadcast = bf16[64,64] broadcast(%sum1), dimensions={0}
+  %probs1 = bf16[64,64] divide(%scores1_exp, %sum1_broadcast)
+  %output1 = bf16[64,64] dot(%probs1, %v1), lhs_contracting_dims={1}, rhs_contracting_dims={0}
+
+  ROOT %output = bf16[128,64] concatenate(%output0, %output1), dimensions={0}
+}
