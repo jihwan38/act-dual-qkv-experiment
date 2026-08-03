@@ -1,0 +1,63 @@
+{
+  "module_name": "dual_qkv",
+  "input": [
+    {
+      "addr": 0,
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "jnp.bfloat16"
+    },
+    {
+      "addr": 8192,
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "jnp.bfloat16"
+    },
+    {
+      "addr": 16384,
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "jnp.bfloat16"
+    },
+    {
+      "addr": 24576,
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "jnp.bfloat16"
+    },
+    {
+      "addr": 32768,
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "jnp.bfloat16"
+    },
+    {
+      "addr": 40960,
+      "shape": [
+        64,
+        64
+      ],
+      "dtype": "jnp.bfloat16"
+    }
+  ],
+  "output": [
+    {
+      "addr": 49152,
+      "shape": [
+        128,
+        64
+      ],
+      "dtype": "jnp.bfloat16"
+    }
+  ]
+}
